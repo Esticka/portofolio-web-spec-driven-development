@@ -11,7 +11,7 @@ Membangun situs portofolio statis dengan HTML5 semantik, CSS3 mobile-first, dan 
 **Language/Version**: HTML5, CSS3, JavaScript vanilla (fitur browser modern)  
 **Primary Dependencies**: Tidak ada framework atau dependensi runtime pihak ketiga  
 **Storage**: File JSON statis di `assets/data/projects.json`; konten halaman lain di HTML  
-**Testing**: Pemeriksaan manual melalui browser modern dan DevTools; tidak ada test runner yang diwajibkan  
+**Testing**: Skenario pemeriksaan manual melalui HTTP lokal, DevTools, dan browser modern; tidak ada test runner yang diwajibkan  
 **Target Platform**: Situs statis, Chrome, Edge, dan Firefox versi modern  
 **Project Type**: Situs web statis satu halaman  
 **Performance Goals**: Target dasar Lighthouse/DevTools pada simulasi mobile: LCP ≤ 2,5 detik dan CLS ≤ 0,1. Gunakan aset lokal dan hindari dependensi eksternal yang tidak diperlukan. Ini merupakan target verifikasi, bukan hasil pengukuran awal.  
@@ -52,18 +52,19 @@ Membangun situs portofolio statis dengan HTML5 semantik, CSS3 mobile-first, dan 
 ## Struktur Bagian Halaman
 
 1. **Hero**: nama dan peran singkat sebagai heading utama, dengan tautan navigasi menuju proyek dan kontak.
-2. **Tentang Saya**: ringkasan latar belakang dan fokus bidang.
-3. **Daftar Proyek**: kartu berisi judul, deskripsi, teknologi, dan tautan GitHub/demo yang tersedia; status pemuatan, kosong, atau gagal ditampilkan pada bagian ini.
-4. **Keahlian**: daftar kemampuan yang dikelompokkan secara statis dan mudah dipindai.
-5. **Kontak**: tautan `mailto:` dan tautan media sosial langsung; tidak ada formulir.
+2. **Tentang Saya**: pendidikan Software Engineering Technology di Institut Teknologi Del, IPK 3,20/4,00, pengalaman Junior Engineer, dan ringkasan kompetensi.
+3. **Daftar Proyek**: tiga proyek dari CV ditampilkan sebagai kartu dengan judul, deskripsi, peran, teknologi, dan tautan yang tersedia; status pemuatan, kosong, atau gagal diumumkan di bagian ini.
+4. **Keahlian**: empat kelompok statis: Testing; Automation & Tools; Documentation & Modeling; Programming & Dev Tools.
+5. **Kontak**: email `mailto:`, telepon `tel:`, tautan GitHub HTTPS, dan lokasi; LinkedIn tidak ditampilkan tanpa URL yang diberikan. Tidak ada formulir.
 
 Gunakan landmark semantik (`header`, `nav`, `main`, `section`, dan `footer` sesuai kebutuhan), heading berurutan, serta ID bagian yang stabil untuk navigasi jangkar.
 
 ## Data Proyek dan Penanganan Kegagalan
 
-`assets/data/projects.json` berisi array JSON. Setiap item harus memiliki `title` dan `description` berupa string tidak kosong, `technologies` berupa array string tidak kosong, serta setidaknya satu tautan `github` atau `demo`. Tautan yang diberikan harus berupa URL HTTP atau HTTPS. Proyek kosong direpresentasikan sebagai array kosong `[]`.
+`assets/data/projects.json` berisi array JSON. Setiap item harus memiliki `title`, `description`, dan `role` berupa string tidak kosong, serta `technologies` berupa array string (array boleh kosong bila teknologi spesifik tidak tersedia). `github` dan `demo` dapat tidak dicantumkan atau bernilai `null` bila URL proyek tidak tersedia; jika diberikan, nilainya wajib URL HTTP(S). Jangan gunakan URL profil sebagai URL repositori proyek. Array kosong `[]` berarti belum ada proyek. Render semua item hanya setelah seluruh array lolos validasi.
 
 - **Berhasil dan valid**: render semua kartu setelah seluruh dokumen lolos validasi.
+- **Detail proyek tidak tersedia**: untuk array teknologi kosong, tampilkan keterangan bahwa detail teknologi spesifik belum dicantumkan; jika kedua URL proyek tidak tersedia, tampilkan keterangan bahwa tautan belum tersedia. Tetap render kartu dan peran.
 - **Kosong (`[]`)**: tampilkan pesan ramah bahwa belum ada proyek; ini bukan kondisi error.
 - **Gagal diambil atau respons HTTP gagal**: tampilkan pesan kegagalan yang jelas pada bagian proyek.
 - **JSON sintaks tidak valid atau bentuk/field tidak sesuai kontrak**: tampilkan pesan kegagalan yang sama dan jangan merender data parsial.
@@ -93,13 +94,13 @@ Sediakan status pemuatan yang dapat dipahami pengguna selama permintaan berlangs
 3. Uji data JSON valid: semua proyek menampilkan judul, deskripsi, teknologi, dan tautan yang disediakan.
 4. Uji keadaan kosong dengan mengganti sementara isi `projects.json` menjadi `[]`; pastikan pesan kosong tampil tanpa pesan error.
 5. Uji JSON sintaks rusak dan JSON dengan skema/field salah secara terpisah; pastikan pesan kegagalan tampil dan tidak ada kartu parsial.
-6. Pulihkan JSON valid, lalu simulasikan kegagalan permintaan JSON melalui DevTools atau server; pastikan pesan kegagalan tampil. Pulihkan data dan server setelah uji.
+6. Pulihkan JSON proyek valid; pastikan tiga kartu beserta perannya tampil walaupun teknologi dan URL spesifik belum tersedia. Simulasikan kegagalan permintaan JSON melalui DevTools atau server; pastikan pesan kegagalan tampil. Pulihkan data dan server setelah uji.
 7. Uji keyboard dari awal hingga kontak: urutan fokus logis, indikator fokus terlihat, tautan dapat diaktifkan, dan tidak ada kontrol yang hanya dapat digunakan dengan pointer.
 8. Verifikasi rasio kontras teks minimal 4,5:1 dengan alat pemeriksa kontras dan ukur LCP serta CLS memakai Lighthouse/DevTools pada simulasi mobile.
 9. Periksa tidak ada overflow horizontal dan tata letak, kartu, navigasi, serta kontak tetap terbaca pada ukuran mobile dan desktop.
 
-## Asumsi dan Hal yang Perlu Dikonfirmasi Sebelum Rilis
+## Asumsi dan Batasan Konten
 
-- Spesifikasi belum memberikan konten faktual untuk profil, keahlian, proyek, alamat email, atau URL media sosial. Gunakan hanya materi yang disediakan pemilik portofolio; jangan menerbitkan nilai contoh sebagai informasi nyata.
-- Perilaku data kosong, JSON tidak valid, serta ambang performa LCP/CLS di atas ditetapkan sebagai keputusan implementasi yang dapat diuji untuk menutup hal yang belum dirinci dalam spesifikasi.
-- Validasi browser dilakukan manual karena repositori belum menetapkan test runner atau alat audit tertentu.
+- Sumber konten adalah data CV dan kontak yang diberikan pemilik portofolio; informasi yang tidak tersedia tidak boleh ditebak.
+- CV yang diberikan tidak mencantumkan teknologi spesifik atau URL GitHub/demo per proyek, juga URL LinkedIn. UI menyatakan data proyek tersebut belum tersedia; GitHub yang ditautkan hanya profil kontak `https://github.com/Esticka`.
+- Validasi browser dilakukan manual karena repositori belum menetapkan test runner atau alat audit tertentu. Kompatibilitas rilis tetap harus diverifikasi pada Chrome, Edge, dan Firefox.

@@ -34,20 +34,20 @@ Setiap tugas memiliki ID berurutan, jalur file yang jelas, dan label user story 
 
 **Independent Test**: Dengan situs disajikan melalui HTTP, pastikan JSON valid merender semua field proyek, array kosong menampilkan pesan kosong, JSON rusak atau skema salah menampilkan pesan kegagalan tanpa kartu parsial, dan kegagalan request menampilkan pesan kegagalan.
 
-- [X] T005 [P] [US2] Buat `assets/data/projects.json` sebagai array JSON valid berisi proyek yang datanya disetujui pemilik; bila daftar belum diberikan, gunakan `[]` sampai konten tersedia.
+- [X] T005 [P] [US2] Isi `assets/data/projects.json` dengan tiga proyek dari CV; simpan teknologi sebagai array kosong dan `github`/`demo` sebagai `null` bila detail spesifik tidak tersedia, tanpa membuat data atau URL.
 - [X] T006 [US2] Tambahkan bagian Daftar Proyek dengan wadah status pemuatan/kosong/gagal dan bagian Keahlian dengan kelompok yang mudah dipindai di `index.html`.
-- [X] T007 [US2] Implementasikan pemuatan `assets/data/projects.json`, pemeriksaan status HTTP, parsing dan validasi seluruh item, serta render aman tanpa HTML dari data di `assets/js/main.js`.
-- [X] T008 [US2] Tampilkan pesan kosong yang berbeda dari pesan kegagalan, cegah render parsial pada JSON/skema tidak valid, dan tampilkan pesan kegagalan yang jelas pada bagian proyek di `assets/js/main.js`.
+- [X] T007 [US2] Implementasikan pemuatan `assets/data/projects.json`, pemeriksaan status HTTP, parsing dan validasi `title`, `description`, `role`, `technologies`, serta URL HTTP(S) opsional; render data sebagai teks di `assets/js/main.js`.
+- [X] T008 [US2] Tampilkan status kosong terpisah dari kegagalan; render keterangan bila teknologi/tautan proyek tidak tersedia; cegah kartu parsial untuk JSON/skema invalid di `assets/js/main.js`.
 - [X] T009 [US2] Gaya kartu proyek, tag teknologi, kelompok keahlian, dan status pemuatan/kosong/gagal agar konsisten serta responsif di `assets/css/styles.css`.
 
 ## Phase 5: User Story 3 - Menghubungi Pemilik Portofolio (Priority: P3)
 
 **Goal**: Pengunjung dapat membuka kanal email dan media sosial tanpa formulir kontak.
 
-**Independent Test**: Jika data kontak belum diberikan, pastikan placeholder terlihat jelas dan tidak ada tautan palsu/rusak; setelah data diberikan, pastikan email memakai `mailto:`, tautan sosial memakai URL pemilik, dan tidak ada formulir pengiriman.
+**Independent Test**: Pastikan email, telepon, GitHub, dan lokasi yang diberikan tampil; `mailto:`, `tel:`, dan HTTPS GitHub mengarah ke nilai yang benar; tidak ada tautan LinkedIn tanpa URL atau formulir kontak.
 
-- [X] T010 [US3] Tambahkan bagian Kontak dengan placeholder email dan media sosial yang jelas sampai pemilik memberikan tautan aktif, tanpa formulir, di `index.html`.
-- [X] T011 [US3] Pastikan gaya bagian kontak dan placeholder-nya terbaca serta responsif di `assets/css/styles.css`.
+- [X] T010 [US3] Tambahkan kontak email, telepon, GitHub, dan lokasi ke `index.html`; jangan membuat tautan LinkedIn tanpa URL profil yang diberikan.
+- [X] T011 [US3] Pastikan bagian kontak ringkas, responsif, terbaca, dan memiliki fokus keyboard terlihat di `assets/css/styles.css`.
 
 ## Phase 6: Polish & Pemeriksaan Lintas Fitur
 
@@ -55,8 +55,9 @@ Setiap tugas memiliki ID berurutan, jalur file yang jelas, dan label user story 
 
 - [X] T012 Periksa navigasi keyboard, urutan Tab, indikator fokus, dan rasio kontras minimal 4,5:1; perbaiki temuan pada `index.html` dan `assets/css/styles.css`.
 - [X] T013 Uji alur JSON valid, `[]`, JSON sintaks rusak, skema salah, dan kegagalan request; pastikan hasil sesuai `specs/001-portfolio-web/plan.md` pada `assets/data/projects.json` dan `assets/js/main.js`, lalu pulihkan data proyek valid.
-- [ ] T014 Periksa layout tanpa overflow pada viewport sekitar 375 px dan 1440 px serta di Chrome, Edge, dan Firefox; viewport 320/375/1440 px sudah lulus di browser terintegrasi, tetapi Edge dan Firefox belum diverifikasi; catat dan perbaiki temuan pada `index.html` dan `assets/css/styles.css`.
+- [ ] T014 Verifikasi tampilan desktop/mobile dan tidak ada overflow pada 320 px, 375 px, dan 1440 px di Chrome, Edge, dan Firefox; Chrome lulus pada ketiga lebar, tetapi Edge dan Firefox masih perlu diuji sebelum tugas ditandai selesai.
 - [X] T015 Ukur LCP ≤ 2,5 detik dan CLS ≤ 0,1 pada simulasi mobile Lighthouse/DevTools; bila target gagal, optimalkan aset dan gaya di `assets/css/styles.css` serta `assets/js/main.js`.
+- [X] T016 Selaraskan `specs/001-portfolio-web/spec.md`, `plan.md`, dan `tasks.md` dengan konten CV, kontrak JSON, tautan yang belum tersedia, kontak, dan implementasi aktual.
 
 ## Dependencies & Execution Order
 
@@ -65,6 +66,7 @@ Setiap tugas memiliki ID berurutan, jalur file yang jelas, dan label user story 
 3. Setelah T002, T005 dan T006 dapat dikerjakan paralel karena mengubah file berbeda; T007 memerlukan T005 dan T006; T008 mengikuti T007; T009 memerlukan T006 dan T008.
 4. T010 mengikuti T002 dan T011 mengikuti T010.
 5. T012–T015 dijalankan setelah implementasi cerita terkait selesai; lakukan uji aksesibilitas/responsif sebelum pengukuran performa akhir.
+6. T016 memperbarui dokumentasi SDD setelah keputusan konten pemilik dan kontrak data proyek diterapkan; T014 tetap menjadi gerbang kompatibilitas browser yang belum selesai.
 
 ## Parallel Opportunities
 

@@ -55,8 +55,8 @@ Setiap tugas memiliki ID berurutan, jalur file yang jelas, dan label user story 
 
 - [X] T012 Periksa navigasi keyboard, urutan Tab, indikator fokus, dan rasio kontras minimal 4,5:1; perbaiki temuan pada `index.html` dan `assets/css/styles.css`.
 - [X] T013 Uji alur JSON valid, `[]`, JSON sintaks rusak, skema salah, dan kegagalan request; pastikan hasil sesuai `specs/001-portfolio-web/plan.md` pada `assets/data/projects.json` dan `assets/js/main.js`, lalu pulihkan data proyek valid.
-- [ ] T014 Verifikasi tampilan desktop/mobile dan tidak ada overflow pada 320 px, 375 px, dan 1440 px di Chrome, Edge, dan Firefox; Chrome lulus pada ketiga lebar, tetapi Edge dan Firefox masih perlu diuji sebelum tugas ditandai selesai.
-- [X] T015 Ukur LCP ≤ 2,5 detik dan CLS ≤ 0,1 pada simulasi mobile Lighthouse/DevTools; bila target gagal, optimalkan aset dan gaya di `assets/css/styles.css` serta `assets/js/main.js`.
+- [ ] T014 Verifikasi tampilan desktop/mobile dan tidak ada overflow pada 320 px, 375 px, dan 1440 px di Chrome, Edge, dan Firefox; embedded Chromium lulus pada ketiga lebar tanpa overflow horizontal dan seluruh isi kontak tetap di dalam section, tetapi Edge dan Firefox belum diuji.
+- [ ] T015 Ukur LCP ≤ 2,5 detik dan CLS ≤ 0,1 pada simulasi mobile Lighthouse/DevTools; belum terverifikasi pada versi terkini karena pengukuran melalui preview `file://` tidak menghasilkan entri LCP yang dapat dipakai. Jalankan melalui HTTP lokal, catat hasil ukur, lalu optimalkan jika target gagal.
 - [X] T016 Selaraskan `specs/001-portfolio-web/spec.md`, `plan.md`, dan `tasks.md` dengan konten CV, kontrak JSON, tautan yang belum tersedia, kontak, dan implementasi aktual.
 
 ## Dependencies & Execution Order
@@ -66,7 +66,7 @@ Setiap tugas memiliki ID berurutan, jalur file yang jelas, dan label user story 
 3. Setelah T002, T005 dan T006 dapat dikerjakan paralel karena mengubah file berbeda; T007 memerlukan T005 dan T006; T008 mengikuti T007; T009 memerlukan T006 dan T008.
 4. T010 mengikuti T002 dan T011 mengikuti T010.
 5. T012–T015 dijalankan setelah implementasi cerita terkait selesai; lakukan uji aksesibilitas/responsif sebelum pengukuran performa akhir.
-6. T016 memperbarui dokumentasi SDD setelah keputusan konten pemilik dan kontrak data proyek diterapkan; T014 tetap menjadi gerbang kompatibilitas browser yang belum selesai.
+6. T016 memperbarui dokumentasi SDD setelah keputusan konten pemilik dan kontrak data proyek diterapkan; T014 dan T015 tetap menjadi gerbang verifikasi yang belum selesai.
 
 ## Parallel Opportunities
 

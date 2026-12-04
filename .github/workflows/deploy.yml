@@ -1,0 +1,72 @@
+name: Test and Deploy Portfolio
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Validate HTML entry and project JSON data
+        run: |
+          python - <<'EOF'
+          import json
+          from pathlib import Path
+
+          assert Path("index.html").is_file(), "index.html tidak ditemukan"
+
+          json_candidates = [
+              Path("assets/data/projects.json"),
+              Path("aset/projects.json"),
+              Path("projects.json"),
+          ]
+          found_json = next((p for p in json_candidates if p.is_file()), None)
+          assert found_json is not None, "File JSON proyek tidak ditemukan"
+
+          data = json.loads(found_json.read_text(encoding="utf-8"))
+          projects = data.get("projects", data) if isinstance(data, dict) else data
+          assert isinstance(projects, list) and len(projects) > 0, "Data proyek kosong atau tidak valid"
+          print(f"Validasi sukses: {found_json} memuat {len(projects)} proyek.")
+          EOF
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
